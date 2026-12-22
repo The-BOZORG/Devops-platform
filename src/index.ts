@@ -16,7 +16,7 @@ app.use(
   }),
 );
 app.use(cookieParser());
-app.use(morgan('combined'));
+app.use(morgan('dev'));
 
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'OK' });
