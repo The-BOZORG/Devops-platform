@@ -6,11 +6,12 @@ dotenv.config();
 
 const env = Joi.attempt(process.env, envConfig, {
   abortEarly: false,
-  allowUnknown: false,
+  allowUnknown: true,
 });
 
 export const config = {
   NODE_ENV: env.NODE_ENV,
+  LOG_LEVEL: env.LOG_LEVEL,
   PORT: env.PORT,
   DB_HOST: env.DB_HOST,
   DB_PORT: env.DB_PORT,

@@ -5,6 +5,10 @@ export const envConfig = Joi.object({
     .valid('development', 'test', 'production')
     .default('development'),
 
+  LOG_LEVEL: Joi.string()
+    .valid('error', 'warn', 'success', 'info', 'debug')
+    .default('info'),
+
   PORT: Joi.number().port().default(3000),
 
   DB_HOST: Joi.string().required(),
