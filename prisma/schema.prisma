@@ -6,3 +6,37 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User { 
+id  String  @id @default(uuid()) @db.Uuid
+username  String
+email  String  @unique
+password String  
+createdAt  DateTime  @default(now())  @map("created_at")
+updatedAt  DateTime  @updatedAt  @map("updated_at")
+
+tasks  Task[]
+
+@@map("users")
+}
+
+model Task {
+id  String  @id @default(uuid()) @db.Uuid
+title  String
+description  String?  
+status TaskStatus  @default(TODO) 
+createdAt  DateTime  @default(now())  @map("created_at")
+updatedAt  DateTime  @updatedAt  @map("updated_at")
+
+userId  String  @db.Uuid
+user  User  @relation(fields: [userId],references: [id],onDelete: Cascade)
+
+@@map("tasks")
+@@index([userId])
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  COMPLETE
+}
