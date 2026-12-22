@@ -13,6 +13,4 @@ export const logger = winston.createLogger({
   ),
 
   transports: [new winston.transports.Console()],
-
-  silent: config.NODE_ENV === 'test',
 });
