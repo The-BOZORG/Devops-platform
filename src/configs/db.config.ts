@@ -8,7 +8,7 @@ const adapter = new PrismaPg({
   connectionString,
   max: 10,
   idleTimeoutMillis: 30_000,
-  connectionTimeoutMillis: 2_00,
+  connectionTimeoutMillis: 2_000,
 });
 
 const prisma = new PrismaClient({
