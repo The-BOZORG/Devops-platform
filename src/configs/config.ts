@@ -6,7 +6,7 @@ dotenv.config();
 
 const env = Joi.attempt(process.env, envConfig, {
   abortEarly: false,
-  allowUnknown: true,
+  allowUnknown: false,
 });
 
 export const config = {
