@@ -1,4 +1,42 @@
 import { Request, Response } from 'express';
-import { config } from '@/configs/config';
 import { logger } from '@/libs/logger';
-import { User } from '../../generated/prisma/client';
+import prisma from '@/configs/db.config';
+import { asyncHandler } from '@/middlewares/asyncHandler';
+import { hashPassword } from '@/libs/hashPassword';
+import { accessToken, refreshToken, setTokenToCookie } from '@/libs/jwt';
+
+export const register = asyncHandler(
+  async (req: Request, res: Response): Promise<void> => {
+    const { username, email, password } = req.body;
+
+    const hashPass = await hashPassword(password);
+
+    const newUser = await prisma.user.create({
+      data: {
+        username,
+        email,
+        password: hashPass,
+      },
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        createdAt: true,
+      },
+    });
+
+    const access = accessToken({ userId: newUser.id });
+    const refresh = refreshToken({ userId: newUser.id });
+
+    setTokenToCookie(res, refresh);
+
+    logger.info(`new user register: ${newUser.id}`);
+
+    res.status(200).json({
+      success: true,
+      message: 'register success',
+      user: newUser,
+      access,
+    });
+  },
+);
