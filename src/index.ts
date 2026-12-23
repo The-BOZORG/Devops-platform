@@ -5,7 +5,7 @@ import compression from 'compression';
 import morgan from 'morgan';
 import cors from 'cors';
 
-import routes from './routers/auth';
+import routes from './routers/index';
 
 const app = express();
 

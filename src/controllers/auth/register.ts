@@ -32,11 +32,11 @@ export const register = asyncHandler(
 
     logger.info(`new user register: ${newUser.id}`);
 
-    res.status(200).json({
+    res.status(201).json({
       success: true,
       message: 'register success',
       user: newUser,
-      access,
+      accessToken: access,
     });
   },
 );

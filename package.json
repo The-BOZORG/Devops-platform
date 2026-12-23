@@ -5,7 +5,9 @@
   "main": "src/server.ts",
   "scripts": {
     "start": "nodemon",
-    "commit": "cz"
+    "commit": "cz",
+    "test": "vitest",
+    "test:watch": "--watch vitest"
   },
   "keywords": [],
   "author": "",
@@ -49,6 +51,7 @@
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.3",
+    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2"
   },
   "config": {
