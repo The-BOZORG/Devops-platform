@@ -11,7 +11,7 @@ export const logger = winston.createLogger({
       format: combine(
         timestamp({ format: 'HH:mm:ss' }),
         printf(({ timestamp, level, message }) => {
-          return `${timestamp} ${colorize().colorize(level, level.toUpperCase())} -> ${message}`;
+          return `${timestamp} ${colorize().colorize(level, level.toUpperCase())} ❯❯❯❯ ${message}`;
         }),
       ),
     }),
