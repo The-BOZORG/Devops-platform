@@ -5,6 +5,8 @@ import compression from 'compression';
 import morgan from 'morgan';
 import cors from 'cors';
 
+import routes from './routers/auth';
+
 const app = express();
 
 app.use(morgan('dev'));
@@ -18,8 +20,6 @@ app.use(
 );
 app.use(cookieParser());
 
-app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'OK' });
-});
+app.use('/api', routes);
 
 export default app;
