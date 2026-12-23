@@ -11,10 +11,13 @@ export const validate = (schema: Joi.ObjectSchema) => {
       await schema.validateAsync(req.body);
       next();
     } catch (error) {
-      res.status(400).json({
-        message: 'invalid input',
-        error,
-      });
+      if (error instanceof Joi.ValidationError) {
+        res.status(400).json({
+          message: error.details[0].message,
+        });
+        return;
+      }
+      next(error);
     }
   };
 };

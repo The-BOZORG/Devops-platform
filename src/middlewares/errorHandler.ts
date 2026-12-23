@@ -27,23 +27,23 @@ export const errorHandler = (
   }
 
   // prisma error
-  if (err.name === 'P2002') {
+  if (err.code === 'P2002') {
     statusCode = 409;
     message = 'data already exist';
   }
 
-  if (err.name === 'P2025') {
+  if (err.code === 'P2025') {
     statusCode = 404;
     message = 'data not found';
   }
 
   // pg error
-  if (err.name === '23505') {
+  if (err.code === '23505') {
     statusCode = 409;
     message = 'duplicate value';
   }
 
-  logger.error(err);
+  //logger.error(err.message);
 
   if (res.headersSent) return next(err);
 

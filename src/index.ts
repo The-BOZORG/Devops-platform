@@ -6,6 +6,7 @@ import morgan from 'morgan';
 import cors from 'cors';
 
 import routes from './routers/index';
+import { errorHandler } from './middlewares/errorHandler';
 
 const app = express();
 
@@ -21,5 +22,7 @@ app.use(
 app.use(cookieParser());
 
 app.use('/api', routes);
+
+app.use(errorHandler);
 
 export default app;
