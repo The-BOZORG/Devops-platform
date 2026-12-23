@@ -6,8 +6,7 @@
   "scripts": {
     "start": "nodemon",
     "commit": "cz",
-    "test": "vitest",
-    "test:watch": "--watch vitest"
+    "test": "vitest"
   },
   "keywords": [],
   "author": "",
