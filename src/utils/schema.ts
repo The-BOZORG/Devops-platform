@@ -20,3 +20,16 @@ export const registerSchema = Joi.object({
     'any.required': 'password is required',
   }),
 });
+
+export const loginSchema = Joi.object({
+  email: Joi.string().trim().email().lowercase().required().messages({
+    'string.empty': 'email is required',
+    'string.email': 'enter valid email address',
+    'any.required': 'email is required',
+  }),
+
+  password: Joi.string().required().messages({
+    'string.empty': 'password is required',
+    'any.required': 'password is required',
+  }),
+});
