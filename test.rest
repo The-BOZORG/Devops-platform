@@ -1,4 +1,4 @@
-### REGISTER
+### register
 POST http://localhost:3000/api/auth/register
 Content-Type: application/json
 
@@ -8,4 +8,17 @@ Content-Type: application/json
   "password":"ali123"
 }
 
-###
+### login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email":"ali@yahoo.com",
+  "password":"ali123"
+}
+
+### refresh
+POST http://localhost:3000/api/auth/refresh
+
+### logout
+POST http://localhost:3000/api/auth/logout

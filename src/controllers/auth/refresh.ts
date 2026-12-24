@@ -4,7 +4,7 @@ import { accessToken, verifyRefreshToken } from '@/libs/jwt';
 
 export const refresh = asyncHandler(
   async (req: Request, res: Response): Promise<void> => {
-    const refreshToken = req.cookies?.refreshToken;
+    const refreshToken = req.cookies.refreshToken;
 
     if (!refreshToken) {
       res.status(401).json({
@@ -16,9 +16,9 @@ export const refresh = asyncHandler(
 
     const jwtPayload = verifyRefreshToken(refreshToken);
 
-    const newAccessToken = accessToken(jwtPayload);
+    const newAccessToken = accessToken({ userId: jwtPayload.userId });
 
-    res.status(201).json({
+    res.status(200).json({
       success: true,
       accessToken: newAccessToken,
     });
