@@ -13,7 +13,7 @@ export const login = asyncHandler(
     });
 
     if (!user) {
-      res.status(401).json({
+      res.status(404).json({
         success: false,
         message: 'invalid email or password',
       });
@@ -23,7 +23,7 @@ export const login = asyncHandler(
     const passValid = await comparePassword(password, user.password);
 
     if (!passValid) {
-      res.status(400).json({
+      res.status(401).json({
         success: false,
         message: 'invalid email or password',
       });
