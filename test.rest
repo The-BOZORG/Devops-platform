@@ -33,3 +33,17 @@ Content-Type: application/json
   "description":"this is test"
 }
 
+### get all task
+GET http://localhost:3000/api/task/getAllTsk
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxNzgzMjksImV4cCI6MTc5ODE3ODkyOX0.CDHAhN54YuG2vEQmdhAZSmaw_BBmDb_ri385Sp0x-KQ
+
+
+
+### get task
+GET http://localhost:3000/api/task/getTask/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxNzgzMjksImV4cCI6MTc5ODE3ODkyOX0.CDHAhN54YuG2vEQmdhAZSmaw_BBmDb_ri385Sp0x-KQ
+
+### delete task
+GET http://localhost:3000/api/task/deleteTask/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxNzgzMjksImV4cCI6MTc5ODE3ODkyOX0.CDHAhN54YuG2vEQmdhAZSmaw_BBmDb_ri385Sp0x-KQ
+
