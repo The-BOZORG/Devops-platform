@@ -25,25 +25,25 @@ POST http://localhost:3000/api/auth/logout
 
 ### create task
 POST http://localhost:3000/api/task/createTask
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxNzgzMjksImV4cCI6MTc5ODE3ODkyOX0.CDHAhN54YuG2vEQmdhAZSmaw_BBmDb_ri385Sp0x-KQ
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxODM4ODIsImV4cCI6MTc5ODE4NDQ4Mn0.AFMlOP6wf0Rjs1Vl4Y1piCVGc--5Ft1iOZrVB936sno
 Content-Type: application/json
 
 {
-  "title":"test",
-  "description":"this is test"
+  "title":"test1",
+  "description":"this is test1"
 }
 
 ### get all task
-GET http://localhost:3000/api/task/getAllTsk
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxNzgzMjksImV4cCI6MTc5ODE3ODkyOX0.CDHAhN54YuG2vEQmdhAZSmaw_BBmDb_ri385Sp0x-KQ
+GET http://localhost:3000/api/task/getAllTask
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxODM4ODIsImV4cCI6MTc5ODE4NDQ4Mn0.AFMlOP6wf0Rjs1Vl4Y1piCVGc--5Ft1iOZrVB936sno
 
 
 
 ### get task
-GET http://localhost:3000/api/task/getTask/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxNzgzMjksImV4cCI6MTc5ODE3ODkyOX0.CDHAhN54YuG2vEQmdhAZSmaw_BBmDb_ri385Sp0x-KQ
+GET http://localhost:3000/api/task/getTask/e6258e19-656a-4360-833f-ae63f8d2288f
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxODM4ODIsImV4cCI6MTc5ODE4NDQ4Mn0.AFMlOP6wf0Rjs1Vl4Y1piCVGc--5Ft1iOZrVB936sno
 
 ### delete task
-GET http://localhost:3000/api/task/deleteTask/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxNzgzMjksImV4cCI6MTc5ODE3ODkyOX0.CDHAhN54YuG2vEQmdhAZSmaw_BBmDb_ri385Sp0x-KQ
+GET http://localhost:3000/api/task/deleteTask/e6258e19-656a-4360-833f-ae63f8d2288f
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxODM4ODIsImV4cCI6MTc5ODE4NDQ4Mn0.AFMlOP6wf0Rjs1Vl4Y1piCVGc--5Ft1iOZrVB936sno
 

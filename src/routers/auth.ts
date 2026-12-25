@@ -6,11 +6,12 @@ import { logout } from '@/controllers/auth/logout';
 
 import { registerSchema, loginSchema } from '@/utils/schema';
 import { validate } from '@/middlewares/validate';
+import { authRateLimiter } from '@/middlewares/rateLimiter';
 
 const route = Router();
 
-route.post('/register', validate(registerSchema), register);
-route.post('/login', validate(loginSchema), login);
+route.post('/register', authRateLimiter, validate(registerSchema), register);
+route.post('/login', authRateLimiter, validate(loginSchema), login);
 route.post('/refresh', refresh);
 route.post('/logout', logout);
 

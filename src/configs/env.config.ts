@@ -23,5 +23,5 @@ export const envConfig = Joi.object({
   JWT_REFRESH_EXPIRY: Joi.string().required(),
 
   DEFAULT_LIMIT: Joi.number().default(5),
-  DEFAULT_OFFSET: Joi.number().default(1),
+  DEFAULT_OFFSET: Joi.number().default(0),
 });
