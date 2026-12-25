@@ -27,11 +27,6 @@ export const errorHandler = (
     message = 'token expired';
   }
 
-  if (err.name === 'TokenExpiredError') {
-    statusCode = 401;
-    message = 'token invalid';
-  }
-
   // prisma error
   if (err.code === 'P2002') {
     statusCode = 409;

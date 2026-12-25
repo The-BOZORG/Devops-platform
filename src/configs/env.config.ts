@@ -24,4 +24,8 @@ export const envConfig = Joi.object({
 
   DEFAULT_LIMIT: Joi.number().default(5),
   DEFAULT_OFFSET: Joi.number().default(0),
+
+  REDIS_HOST: Joi.string().required(),
+  REDIS_PORT: Joi.number().port().default(6379),
+  REDIS_PASSWORD: Joi.string().required(),
 });
