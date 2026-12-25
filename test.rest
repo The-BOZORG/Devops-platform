@@ -22,3 +22,14 @@ POST http://localhost:3000/api/auth/refresh
 
 ### logout
 POST http://localhost:3000/api/auth/logout
+
+### create task
+POST http://localhost:3000/api/task/createTask
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5ZmFhZDdkNC02NGIzLTQ4ZDktYTZiMC0xNjczYzkzNDI3Y2YiLCJpYXQiOjE3OTgxNzgzMjksImV4cCI6MTc5ODE3ODkyOX0.CDHAhN54YuG2vEQmdhAZSmaw_BBmDb_ri385Sp0x-KQ
+Content-Type: application/json
+
+{
+  "title":"test",
+  "description":"this is test"
+}
+

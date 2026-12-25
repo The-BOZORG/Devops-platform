@@ -3,6 +3,7 @@ import prisma from '@/configs/db.config';
 import { asyncHandler } from '@/middlewares/asyncHandler';
 import { comparePassword } from '@/libs/hashPassword';
 import { accessToken, refreshToken, setTokenToCookie } from '@/libs/jwt';
+import { AppError } from '@/libs/error';
 
 export const login = asyncHandler(
   async (req: Request, res: Response): Promise<void> => {
@@ -12,23 +13,11 @@ export const login = asyncHandler(
       where: { email },
     });
 
-    if (!user) {
-      res.status(404).json({
-        success: false,
-        message: 'invalid email or password',
-      });
-      return;
-    }
+    if (!user) throw new AppError(404, 'invalid email or password');
 
     const passValid = await comparePassword(password, user.password);
 
-    if (!passValid) {
-      res.status(401).json({
-        success: false,
-        message: 'invalid email or password',
-      });
-      return;
-    }
+    if (!passValid) throw new AppError(401, 'invalid email or password');
 
     const access = accessToken({ userId: user.id });
     const refresh = refreshToken({ userId: user.id });

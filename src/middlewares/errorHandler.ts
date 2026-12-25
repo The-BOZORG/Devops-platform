@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { logger } from '@/libs/logger';
+import { AppError } from '@/libs/error';
 
 export const errorHandler = (
   err: any,
@@ -9,6 +10,11 @@ export const errorHandler = (
 ) => {
   let statusCode = 500;
   let message = 'Internal Server Error';
+
+  if (err instanceof AppError) {
+    statusCode = err.statusCode;
+    message = err.message;
+  }
 
   // jwt error
   if (err.name === 'TokenExpiredError') {
@@ -43,7 +49,7 @@ export const errorHandler = (
     message = 'duplicate value';
   }
 
-  //logger.error(err.message);
+  logger.error(err.message);
 
   if (res.headersSent) return next(err);
 

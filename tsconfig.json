@@ -1,4 +1,7 @@
 {
+  "ts-node": {
+    "files": true
+  },
   "compilerOptions": {
     "target": "esnext",
     "module": "commonjs",
@@ -10,8 +13,7 @@
     "skipLibCheck": true,
     "paths": {
       "@/*": ["./src/*"]
-    },
-    "typeRoots": ["./src/@types"]
+    }
   },
   "include": ["src/**/*", "commitlint.config.js"],
   "exclude": ["node_modules"]

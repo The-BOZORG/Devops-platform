@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 
-import { AppError } from '@/libs/Error';
+import { AppError } from '@/libs/error';
 import { verifyAccessToken } from '@/libs/jwt';
 
 export const authenticate = (
