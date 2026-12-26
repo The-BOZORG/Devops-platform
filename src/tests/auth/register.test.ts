@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import agron2 from 'argon2';
 import jwt from 'jsonwebtoken';
@@ -6,9 +6,16 @@ import jwt from 'jsonwebtoken';
 import app from '@/index';
 import prisma from '@/configs/db.config';
 import { config } from '@/configs/config';
+import { connectRedis, disConnectRedis } from '@/configs/redis.config';
+
+beforeAll(async () => {
+  await connectRedis();
+});
+afterAll(async () => {
+  await disConnectRedis();
+});
 
 beforeEach(async () => {
-  await prisma.$connect();
   await prisma.user.deleteMany({
     where: {
       email: {
