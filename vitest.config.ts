@@ -5,7 +5,5 @@ export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
     environment: 'node',
-    include: ['src/tests/**/*.test.ts'],
-    exclude: ['node_modules', 'dist'],
   },
 });
