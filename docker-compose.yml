@@ -2,7 +2,7 @@ services:
   api:
     build:
       context: .
-      dockerfile: DockerFile
+      dockerfile: Dockerfile
 
     container_name: devops_api
 
@@ -15,6 +15,7 @@ services:
       - .env
 
     environment:
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@postgres:5432/${DB_NAME}
       DB_HOST: postgres
       DB_PORT: 5432
       REDIS_HOST: redis
@@ -27,7 +28,7 @@ services:
         condition: service_healthy
 
     networks:
-      - devops-network
+      - depends-network
 
   postgres:
     image: postgres:17-alpine
@@ -82,6 +83,6 @@ volumes:
   postgres_data:
   redis_data:
 
-  network:
-  depends-networks:
+networks:
+  depends-network:
     driver: bridge
