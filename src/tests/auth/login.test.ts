@@ -8,6 +8,7 @@ import prisma from '@/configs/db.config';
 import { config } from '@/configs/config';
 
 beforeEach(async () => {
+  await prisma.$connect();
   await prisma.user.deleteMany({
     where: {
       email: {
