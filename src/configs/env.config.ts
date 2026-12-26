@@ -29,5 +29,5 @@ export const envConfig = Joi.object({
   REDIS_PORT: Joi.number().port().default(6379),
   REDIS_PASSWORD: Joi.string().required(),
 
-  REDIS_REFRESH_EXPIRY: Joi.number().port().default(604800),
+  REDIS_REFRESH_EXPIRY: Joi.number().default(604800).required(),
 });
