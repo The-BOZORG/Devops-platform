@@ -86,3 +86,15 @@ jobs:
 
       - name: Run tests
         run: npm test -- --run
+
+      - name: Build application
+        run: npm run build
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run test
+        run: npm run test -- --run
+
+      - name: Build Docker image
+        run: docker build -t devops-platform .
